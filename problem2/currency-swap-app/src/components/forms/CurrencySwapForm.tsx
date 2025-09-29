@@ -23,6 +23,7 @@ export const CurrencySwapForm: React.FC = () => {
     handleSubmit,
     watch,
     setValue,
+    trigger,
     formState: { errors, isValid },
     reset
   } = useForm<CurrencySwapFormData>({
@@ -45,12 +46,13 @@ export const CurrencySwapForm: React.FC = () => {
     isValid && !!fromCurrency && !!toCurrency && !!fromAmount && fromAmount > 0
   )
 
-  const handleSwapCurrencies = () => {
+  const handleSwapCurrencies = async () => {
     const currentFrom = fromCurrency
     const currentTo = toCurrency
 
     setValue('fromCurrency', currentTo)
     setValue('toCurrency', currentFrom)
+    await trigger(['fromCurrency', 'toCurrency'])
     setIsSwapped(!isSwapped)
     setShowQuote(false)
   }
@@ -111,7 +113,12 @@ export const CurrencySwapForm: React.FC = () => {
             label='From'
             options={availableCurrencies}
             value={fromCurrency || ''}
-            onChange={(value) => setValue('fromCurrency', value)}
+            onChange={async (value) => {
+              setValue('fromCurrency', value)
+              if (toCurrency) {
+                await trigger(['fromCurrency', 'toCurrency'])
+              }
+            }}
             error={errors.fromCurrency?.message}
             placeholder='Select token to swap from'
           />
@@ -148,7 +155,12 @@ export const CurrencySwapForm: React.FC = () => {
             label='To'
             options={availableCurrencies}
             value={toCurrency || ''}
-            onChange={(value) => setValue('toCurrency', value)}
+            onChange={async (value) => {
+              setValue('toCurrency', value)
+              if (fromCurrency) {
+                await trigger(['fromCurrency', 'toCurrency'])
+              }
+            }}
             error={errors.toCurrency?.message}
             placeholder='Select token to swap to'
           />

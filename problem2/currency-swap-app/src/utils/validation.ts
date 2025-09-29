@@ -10,7 +10,7 @@ export const currencySwapSchema = z.object({
 }).refine(
   (data) => data.fromCurrency !== data.toCurrency,
   {
-    message: 'From and to currencies must be different',
+    message: 'From and To currencies must be different',
     path: ['toCurrency'],
   }
 )
