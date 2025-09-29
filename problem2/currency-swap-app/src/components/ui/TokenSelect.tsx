@@ -25,6 +25,7 @@ export const TokenSelect: React.FC<TokenSelectProps> = ({
   disabled = false,
   className,
 }) => {
+  console.log('error', error)
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -174,7 +175,7 @@ export const TokenSelect: React.FC<TokenSelectProps> = ({
       </div>
       
       {error && (
-        <p className='mt-1 text-sm text-error-600'>{error}</p>
+        <p className='mt-1 text-sm text-red-600'>{error}</p>
       )}
       
       {helperText && !error && (

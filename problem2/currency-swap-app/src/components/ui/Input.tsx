@@ -59,7 +59,7 @@ export const Input: React.FC<InputProps> = ({
       </div>
       
       {error && (
-        <p className='mt-1 text-sm text-error-600'>{error}</p>
+        <p className='mt-1 text-sm text-red-600'>{error}</p>
       )}
       
       {helperText && !error && (

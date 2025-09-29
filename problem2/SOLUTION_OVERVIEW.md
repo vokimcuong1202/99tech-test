@@ -29,7 +29,6 @@ A modern, responsive currency exchange application that allows users to swap bet
 │                                                                │
 │  TanStack Query (Server State)                                 │
 │  ├── Token Prices Cache                                        │
-│  ├── Exchange Rates Cache                                      │
 │  ├── Swap Quotes Cache                                         │
 │  └── Mutation Management                                       │
 └─────────────────────────────────────────────────────────────────┘
@@ -39,8 +38,7 @@ A modern, responsive currency exchange application that allows users to swap bet
 │                    SERVICE LAYER                              │
 ├─────────────────────────────────────────────────────────────────┤
 │  CurrencyService                                               │
-│  ├── getTokenPrices() - Fetch live prices                     │
-│  ├── getExchangeRates() - Calculate rates                     │
+│  ├── getTokenPrices() - Fetch live prices                     
 │  ├── getSwapQuote() - Generate swap quotes                    │
 │  └── executeSwap() - Simulate transaction                     │
 └─────────────────────────────────────────────────────────────────┘

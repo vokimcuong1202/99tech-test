@@ -1,8 +1,7 @@
 import axios from 'axios'
-import type { ExchangeRate, SwapQuote, TokenPrice, SwitcheoApiResponse } from '@/types/currency'
+import type { SwapQuote, TokenPrice, SwitcheoApiResponse } from '@/types/currency'
 
 const PRICES_API_URL = 'https://interview.switcheo.com/prices.json'
-const TOKEN_ICONS_BASE_URL = 'https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens'
 
 class CurrencyService {
   private tokenPrices: TokenPrice[] = []
@@ -42,28 +41,6 @@ class CurrencyService {
     } catch (error) {
       console.error('Error fetching token prices:', error)
       throw new Error('Failed to fetch token prices')
-    }
-  }
-
-  async getExchangeRates(baseCurrency: string): Promise<ExchangeRate[]> {
-    try {
-      const prices = await this.getTokenPrices()
-      const basePrice = prices.find(p => p.currency === baseCurrency)
-      
-      if (!basePrice) {
-        throw new Error(`Base currency ${baseCurrency} not found`)
-      }
-      
-      return prices
-        .filter(p => p.currency !== baseCurrency)
-        .map(token => ({
-          currency: token.currency,
-          rate: token.price / basePrice.price,
-          timestamp: token.date
-        }))
-    } catch (error) {
-      console.error('Error calculating exchange rates:', error)
-      throw new Error('Failed to calculate exchange rates')
     }
   }
 
@@ -128,10 +105,6 @@ class CurrencyService {
       console.error('Error executing swap:', error)
       throw new Error('Failed to execute swap')
     }
-  }
-
-  getTokenIconUrl(currency: string): string {
-    return `${TOKEN_ICONS_BASE_URL}/${currency}.svg`
   }
 }
 

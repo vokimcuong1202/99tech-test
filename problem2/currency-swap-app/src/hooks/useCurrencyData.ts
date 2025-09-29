@@ -10,15 +10,6 @@ export const useTokenPrices = () => {
   })
 }
 
-export const useExchangeRates = (baseCurrency: string) => {
-  return useQuery({
-    queryKey: ['exchangeRates', baseCurrency],
-    queryFn: () => currencyService.getExchangeRates(baseCurrency),
-    enabled: !!baseCurrency,
-    staleTime: 2 * 60 * 1000, // 2 minutes
-  })
-}
-
 export const useSwapQuote = (
   fromCurrency: string,
   toCurrency: string,
@@ -41,7 +32,6 @@ export const useExecuteSwap = () => {
     mutationFn: () => currencyService.executeSwap(),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tokenPrices'] })
-      queryClient.invalidateQueries({ queryKey: ['exchangeRates'] })
     },
     onError: (error) => {
       console.error('Swap execution failed:', error)
