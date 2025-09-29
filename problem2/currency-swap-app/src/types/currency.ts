@@ -19,12 +19,6 @@ export interface SwitcheoApiResponse {
   price: number
 }
 
-export interface ExchangeRate {
-  currency: string
-  rate: number
-  timestamp: string
-}
-
 export interface CurrencySwapForm {
   fromCurrency: string
   toCurrency: string
